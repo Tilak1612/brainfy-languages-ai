@@ -42,6 +42,50 @@
       content="Practice Spanish to English with an AI tutor that talks back. Real conversation, spaced-repetition review, and pronunciation feedback."
     />
     <meta name="twitter:image" content="https://brainfy-languages-ai.vercel.app/og.png" />
+
+    <!-- Entity/structured data for search + AI answer engines. This is the main
+         machine-readable description of what Brainfy is, since the app itself is
+         login-gated and client-rendered. Every field is factual and matches the
+         product; no price is asserted because there is no public pricing page to
+         back it (schema must reflect visible content). -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://brainfy-languages-ai.vercel.app/#org",
+          "name": "Brainfy AI Inc.",
+          "url": "https://brainfyai.com",
+          "brand": "Brainfy Languages AI"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://brainfy-languages-ai.vercel.app/#website",
+          "url": "https://brainfy-languages-ai.vercel.app/",
+          "name": "Brainfy Languages AI",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://brainfy-languages-ai.vercel.app/#org" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://brainfy-languages-ai.vercel.app/#app",
+          "name": "Brainfy Languages AI",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web",
+          "url": "https://brainfy-languages-ai.vercel.app/",
+          "publisher": { "@id": "https://brainfy-languages-ai.vercel.app/#org" },
+          "description": "Brainfy Languages AI is an AI-powered language-learning app for practicing English through live spoken conversation with AI tutors, spaced-repetition vocabulary review, sentence-builder lessons, and pronunciation feedback. It currently teaches English for Spanish speakers.",
+          "featureList": [
+            "Live voice conversation with AI tutors",
+            "Sentence-builder lessons (A1-B1)",
+            "Spaced-repetition vocabulary review",
+            "Pronunciation practice with speech recognition"
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

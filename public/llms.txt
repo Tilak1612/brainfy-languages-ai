@@ -1,0 +1,41 @@
+# Brainfy Languages AI
+
+> An AI-powered language-learning app for practicing English through live spoken
+> conversation with AI tutors, plus sentence-builder lessons, spaced-repetition
+> vocabulary review, and pronunciation feedback. Currently teaches English for
+> Spanish speakers. Made by Brainfy AI Inc.
+
+## What it is
+
+- **Product:** Brainfy Languages AI
+- **Category:** Educational / language-learning web application
+- **Made by:** Brainfy AI Inc. (https://brainfyai.com)
+- **Language pair:** Spanish speakers learning English (ES → EN)
+- **AI:** Tutor conversations are powered by Claude (Anthropic); speech uses NVIDIA Riva.
+
+## What it does
+
+- Live voice conversation with distinct AI tutors (Maya, Kenji, Léo, Amara, Sofia), each with a teaching focus.
+- Sentence-builder lessons across everyday themes (café, travel, shopping, health, work, plans, home, small talk), CEFR A1–B1.
+- Spaced-repetition vocabulary review (SM-2).
+- Pronunciation practice using speech recognition.
+- Progress tracking: streak, XP, skill mastery, and a computed CEFR level.
+
+## Access
+
+The app is behind sign-in; a free account starts at zero progress. A paid tier
+(Brainfy Pro) unlocks voice practice with every tutor, custom tutors, and
+pronunciation feedback.
+
+## Public pages
+
+- Home / sign-in: https://brainfy-languages-ai.vercel.app/
+- Privacy Policy: https://brainfy-languages-ai.vercel.app/privacy
+- Terms of Service: https://brainfy-languages-ai.vercel.app/terms
+
+## Notes
+
+- Most of the product experience is available only after signing in and is not
+  public content.
+- This file is an optional discovery aid; it does not replace robots.txt,
+  sitemap.xml, or on-page structured data.
