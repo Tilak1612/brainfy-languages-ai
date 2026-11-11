@@ -3,8 +3,17 @@ import type { Screen } from "../data";
 import { BrandLogoIcon, SparkleIcon } from "../components/icons";
 import { signIn, signUp } from "../lib/auth";
 
-export default function SignIn({ onNavigate }: { onNavigate: (s: Screen) => void }) {
-  const [mode, setMode] = useState<"in" | "up">("in");
+export default function SignIn({
+  onNavigate,
+  initialMode = "in",
+  onBack,
+}: {
+  onNavigate: (s: Screen) => void;
+  initialMode?: "in" | "up";
+  /** Return to the public landing page. Omitted = no back link. */
+  onBack?: () => void;
+}) {
+  const [mode, setMode] = useState<"in" | "up">(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -39,6 +48,14 @@ export default function SignIn({ onNavigate }: { onNavigate: (s: Screen) => void
   return (
     <div className="flex h-screen w-full items-center justify-center bg-cream px-6">
       <div className="w-full max-w-[400px]">
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="mb-6 text-[13px] font-semibold text-muted transition hover:text-ink"
+          >
+            ← Back to Brainfy
+          </button>
+        )}
         <div className="mb-7 flex items-center gap-[11px]">
           <div className="grad-brand-3 flex h-[38px] w-[38px] items-center justify-center rounded-[11px] shadow-[0_6px_18px_-6px_rgba(91,75,232,.7)]">
             <BrandLogoIcon />

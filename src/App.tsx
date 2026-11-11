@@ -15,6 +15,7 @@ import Topbar from "./components/Topbar";
 import ErrorBoundary from "./components/ErrorBoundary";
 import BottomNav from "./components/BottomNav";
 import SignIn from "./screens/SignIn";
+import Landing from "./screens/Landing";
 import Welcome from "./screens/Welcome";
 import Dashboard from "./screens/Dashboard";
 import Voice from "./screens/Voice";
@@ -26,6 +27,18 @@ import Tutors from "./screens/Tutors";
 import Settings from "./screens/Settings";
 import Legal from "./screens/Legal";
 import NotFound from "./screens/NotFound";
+
+// Remembers that this browser has signed in before, so a returning learner whose
+// session expired goes straight to the sign-in form instead of the marketing
+// page. Storage can throw (private mode, blocked site data); default to "new".
+const RETURNING_KEY = "brf_returning";
+function isReturning(): boolean {
+  try {
+    return localStorage.getItem(RETURNING_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
 
 export default function App() {
   // null means "the URL matches no screen" — render the 404 rather than
@@ -56,6 +69,20 @@ export default function App() {
   const onboarded = useStore((s) => s.onboarded);
   const signedIn = !authEnabled || Boolean(session);
 
+  // Logged-out view: the public landing page, or the auth form in a given mode.
+  const [authView, setAuthView] = useState<"landing" | "in" | "up">(() =>
+    isReturning() ? "in" : "landing",
+  );
+
+  useEffect(() => {
+    if (!authEnabled || !session) return;
+    try {
+      localStorage.setItem(RETURNING_KEY, "1");
+    } catch {
+      /* non-essential */
+    }
+  }, [session]);
+
   // Register a learning session for today (advances streak once/day). Waits for
   // auth so it lands on the user's own row rather than a pre-hydration blank.
   useEffect(() => {
@@ -78,7 +105,26 @@ export default function App() {
     );
   }
 
-  if (!signedIn) return <SignIn onNavigate={navigate} />;
+  if (!signedIn) {
+    if (authView === "landing") {
+      return (
+        <Landing
+          onStart={() => setAuthView("up")}
+          onSignIn={() => setAuthView("in")}
+          onNavigate={navigate}
+        />
+      );
+    }
+    return (
+      // key: remount so switching between "Start free" and "Sign in" resets the form mode.
+      <SignIn
+        key={authView}
+        initialMode={authView}
+        onBack={() => setAuthView("landing")}
+        onNavigate={navigate}
+      />
+    );
+  }
 
   // First run: orient the learner before dropping them on a dashboard of zeros.
   if (!onboarded) {
