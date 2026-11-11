@@ -66,7 +66,7 @@ in-app 404, mobile-responsive layout, WCAG-AA contrast + reduced-motion.
 | Accessibility | ✅ AA contrast, reduced-motion, focus visible |
 | HTTPS / status codes | ✅ (Vercel); SPA rewrite serves index.html, real 404 screen in-app |
 | Core Web Vitals | ⚠️ not field-measured; bundle ~140 KB gzip, no obvious regressions |
-| JS rendering | ⚠️ client-rendered — engines that don't execute JS see only the `<head>` |
+| JS rendering | ✅ `/`, `/privacy`, `/terms` prerendered at build (`scripts/prerender.mjs`); in-app routes remain client-rendered |
 
 ## 4. Google readiness
 Googlebot allowed; sitemap + canonical + structured data in place. **Not yet

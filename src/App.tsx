@@ -16,6 +16,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import BottomNav from "./components/BottomNav";
 import SignIn from "./screens/SignIn";
 import Landing from "./screens/Landing";
+import { hasStoredSession, isReturning, markReturning } from "./lib/visitor";
 import Welcome from "./screens/Welcome";
 import Dashboard from "./screens/Dashboard";
 import Voice from "./screens/Voice";
@@ -27,18 +28,6 @@ import Tutors from "./screens/Tutors";
 import Settings from "./screens/Settings";
 import Legal from "./screens/Legal";
 import NotFound from "./screens/NotFound";
-
-// Remembers that this browser has signed in before, so a returning learner whose
-// session expired goes straight to the sign-in form instead of the marketing
-// page. Storage can throw (private mode, blocked site data); default to "new".
-const RETURNING_KEY = "brf_returning";
-function isReturning(): boolean {
-  try {
-    return localStorage.getItem(RETURNING_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
 
 export default function App() {
   // null means "the URL matches no screen" — render the 404 rather than
@@ -75,12 +64,7 @@ export default function App() {
   );
 
   useEffect(() => {
-    if (!authEnabled || !session) return;
-    try {
-      localStorage.setItem(RETURNING_KEY, "1");
-    } catch {
-      /* non-essential */
-    }
+    if (authEnabled && session) markReturning();
   }, [session]);
 
   // Register a learning session for today (advances streak once/day). Waits for
@@ -97,7 +81,19 @@ export default function App() {
     return <Legal kind={screen} onNavigate={navigate} />;
   }
 
+  const landing = (
+    <Landing
+      onStart={() => setAuthView("up")}
+      onSignIn={() => setAuthView("in")}
+      onNavigate={navigate}
+    />
+  );
+
   if (authEnabled && !ready) {
+    // A new visitor has no session to resolve, so show the landing page now —
+    // it matches the prerendered HTML, so there is no "Loading…" flash between
+    // the static page and the app taking over.
+    if (authView === "landing" && !hasStoredSession()) return landing;
     return (
       <div className="flex h-screen w-full items-center justify-center bg-cream text-[14px] text-muted">
         Loading your progress…
@@ -106,15 +102,7 @@ export default function App() {
   }
 
   if (!signedIn) {
-    if (authView === "landing") {
-      return (
-        <Landing
-          onStart={() => setAuthView("up")}
-          onSignIn={() => setAuthView("in")}
-          onNavigate={navigate}
-        />
-      );
-    }
+    if (authView === "landing") return landing;
     return (
       // key: remount so switching between "Start free" and "Sign in" resets the form mode.
       <SignIn

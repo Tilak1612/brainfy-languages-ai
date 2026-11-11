@@ -86,6 +86,21 @@
       ]
     }
     </script>
+    <!-- The landing page is prerendered into #root at build time
+         (scripts/prerender.mjs) so crawlers and no-JS clients see real copy.
+         Hide it for anyone likely signed in, so members don't see marketing
+         flash before the app mounts. Mirrors src/lib/visitor.ts. -->
+    <style>
+      html[data-member] [data-prerender] { display: none; }
+    </style>
+    <script>
+      try {
+        if (
+          localStorage.getItem("brf_returning") === "1" ||
+          Object.keys(localStorage).some(function (k) { return /^sb-.+-auth-token$/.test(k); })
+        ) document.documentElement.setAttribute("data-member", "");
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
